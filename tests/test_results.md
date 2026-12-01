@@ -1,4 +1,4 @@
-# Test Results Table (SCSE4041 Milestone 2)
+# Test Results Table
 **Total Executed Test Inputs:** 12  
 **Minimum Required Test Inputs:** 10  
 **Test Categories:** Normal (3), Edge (6), Invalid (3)  
