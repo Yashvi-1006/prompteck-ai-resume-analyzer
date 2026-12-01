@@ -1,7 +1,4 @@
-# Prompteck | AI-Powered Resume Feedback and Job Match Analyzer
-**SCSE4041 – Prompt Engineering (Milestone 2)**  
-**Team ID:** PE-B13-45  
-**Problem Pool:** C9  
+# Prompteck | AI-Powered Resume Feedback and Job Match Analyzer   
 **Team Members:**  
 - Ashirwad Sahu   
 - Atul Chauhan   
