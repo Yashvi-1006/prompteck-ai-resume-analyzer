@@ -1,7 +1,6 @@
 # Prompt Iteration Log (SCSE4041 Milestone 2)
 **Project Title:** AI-Powered Resume Feedback and Job Match Analyzer  
-**Team Name:** Prompteck  
-**Team ID:** PE-B13-45  
+**Team Name:** Prompteck    
 **Total Saved Prompt Versions:** 3 (v1 Baseline, v2 Structured, v3 Final Production Pipeline)
 
 ---
@@ -12,7 +11,7 @@
 | :--- | :--- | :--- | :--- |
 | **v1 (Baseline)** | Single zero-shot prompt asking for skills and score out of 100 with no rubric or schema. | Initial baseline conception from Milestone 1 to observe unguided LLM behavior. | Highly erratic scoring (variance of 30+ points across runs). Severe hallucinations: fabricated metrics (e.g. "improved speed by 40%"). No JSON schema; markdown formatting inconsistent. |
 | **v2 (Structured Prompt)** | Added expert persona, multi-metric scoring (ATS, Grammar, Impact), FAANG benchmark flags, and strict JSON schema. | Eliminates parsing errors and forces an evaluative recruiting mindset. | JSON output parsing success reached 96%. However, scoring lacked weighted mathematical justification; the model still encouraged inventing percentages, and failed to flag unverifiable claims. |
-| **v3 (Final Pipeline)** | Modular 6-prompt pipeline (P1–P6); 4-tier skill verification; anti-hallucination placeholder rule (`[X%]`); weighted rubric (35/25/15/15/10); prompt-injection defense. | Solves SCSE4041 C9 problem pool requirements; prevents metric fabrication; provides explainable scoring and student roadmaps. | 100% JSON validity. 0% metric hallucinations (strict compliance with placeholders). Identified unverifiable claims in edge cases. Adversarial injection attempts cleanly neutralized. |
+| **v3 (Final Pipeline)** | Modular 6-prompt pipeline (P1–P6); 4-tier skill verification; anti-hallucination placeholder rule (`[X%]`); weighted rubric (35/25/15/15/10); prompt-injection defense. | Solves problem requirements; prevents metric fabrication; provides explainable scoring and student roadmaps. | 100% JSON validity. 0% metric hallucinations (strict compliance with placeholders). Identified unverifiable claims in edge cases. Adversarial injection attempts cleanly neutralized. |
 
 ---
 
