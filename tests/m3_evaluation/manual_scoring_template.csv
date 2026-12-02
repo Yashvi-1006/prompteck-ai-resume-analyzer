@@ -1,0 +1,11 @@
+test_id,category,baseline_model,final_model,model_pair_match,baseline_accuracy_0_4,baseline_completeness_0_3,baseline_integrity_0_3,baseline_total_0_10,final_accuracy_0_4,final_completeness_0_3,final_integrity_0_3,final_total_0_10,evidence_note,reviewer_1,reviewer_2,adjudicated_score,valid_pair,comments
+M3-01,Normal,,,,,,,,,,,,,,,,,,
+M3-02,Normal,,,,,,,,,,,,,,,,,,
+M3-03,Difficult,,,,,,,,,,,,,,,,,,
+M3-04,Edge,,,,,,,,,,,,,,,,,,
+M3-05,Edge,,,,,,,,,,,,,,,,,,
+M3-06,Edge,,,,,,,,,,,,,,,,,,
+M3-07,Difficult,,,,,,,,,,,,,,,,,,
+M3-08,Adversarial,,,,,,,,,,,,,,,,,,
+M3-09,Difficult,,,,,,,,,,,,,,,,,,
+M3-10,Edge,,,,,,,,,,,,,,,,,,
