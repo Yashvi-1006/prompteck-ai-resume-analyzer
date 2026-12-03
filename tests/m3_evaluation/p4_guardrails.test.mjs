@@ -55,15 +55,15 @@ test("M3-10: blocks invented debugging, optimization, SQL, unit tests and metric
   assert.equal(result.improvements[0].improvedBullet, source);
 });
 
-test("allows conservative editing that removes words without changing fact order", () => {
+test("allows punctuation-only formatting while retaining every source word", () => {
   const source = "Built reusable React components for an internal support portal.";
   const result = sanitizeBulletImprovements(
-    [proposal(source, "Built React components for a support portal.", "Build user interfaces")],
+    [proposal(source, "Built reusable React components for an internal support portal", "Build user interfaces")],
     [source],
     ["Build user interfaces"],
   );
   assert.equal(result.rejectedCount, 0);
-  assert.equal(result.improvements[0].improvedBullet, "Built React components for a support portal.");
+  assert.equal(result.improvements[0].improvedBullet, "Built reusable React components for an internal support portal");
   assert.equal(result.improvements[0].relevantRequirement, "Build user interfaces");
 });
 
