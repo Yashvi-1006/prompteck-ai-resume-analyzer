@@ -141,7 +141,7 @@ Target Requirements (for relevance only; never use them as evidence of candidate
 **Evidence extraction and deterministic guard**
 
 - P4 inputs are limited to P1 experience bullets and project descriptions that can also be found in the original resume text after whitespace and bullet-marker normalization.
-- Standalone skills, summaries, generic resume excerpts and job-description text are not eligible source bullets.
+- Standalone skills, summaries, generic resume excerpts and job-description text are not eligible source bullets. The source-eligibility check also rejects interest/objective statements (for example, M3-05's “Interested in cloud infrastructure...”) and explicit absence statements (for example, “No projects, internships, employment history...”), even when P1 mistakenly places them in a project/experience field.
 - If there are no source-backed project/experience bullets, the P4 model call is skipped and the output contains zero bullet improvements.
 - A model proposal must map its `originalBullet` to one of those exact source bullets. Unsupported or unknown originals are discarded.
 - For each rewrite, every word token must exactly match the source bullet in the same order; no word tokens may be added or removed. The guard rejects new technologies, employers, project names, actions, responsibilities, numbers, performance claims and other factual wording.
