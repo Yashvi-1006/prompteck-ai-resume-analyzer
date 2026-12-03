@@ -43,9 +43,10 @@ function hasNewNumericClaim(sourceBullet, proposedBullet) {
  * Conservative, fail-closed P4 guard.
  * The only source of a bullet is an exact bullet/description extracted by P1
  * from the raw resume's structured project or experience sections. The rewrite
- * may remove words or add harmless grammatical connectors, but all factual
- * tokens must remain in the same order. This deliberately rejects synonym
- * substitution: wording polish is never worth an unverified achievement.
+ * may adjust punctuation, whitespace or capitalization only. Every word token
+ * must match the source bullet exactly and in the same order. This deliberately
+ * rejects synonym substitution: wording polish is never worth an unverified
+ * achievement.
  */
 export function sanitizeBulletImprovements(improvements, sourceBullets, allowedRequirements = []) {
   const proposals = Array.isArray(improvements) ? improvements : [];
