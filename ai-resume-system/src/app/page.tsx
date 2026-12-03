@@ -354,7 +354,7 @@ export default function Home() {
               Prompt<span style={{ color: '#818cf8' }}>eck</span>
             </div>
             <div style={{ fontSize: '0.8rem', color: '#9ca3af', marginTop: '0.15rem' }}>
-              AI-Powered Resume Feedback and Job Match Analyzer (Problem Pool C9)
+              AI-Powered Resume Feedback and Job Match Analyzer
             </div>
           </div>
 
