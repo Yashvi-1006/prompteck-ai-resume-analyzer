@@ -17,7 +17,7 @@ Every Gemini stage requests `application/json` with a `responseSchema`, a fixed 
 
 - Primary model: `gemini-4-hydrogen`.
 - Fallback model: `gemini-3.1-flash-lite`.
-- Pipeline version: `v3-programmatic-rubric`.
+- Pipeline version: `v4-p4-evidence-preserving`.
 - Seed: `42`.
 - Primary thinking level: `LOW`; primary attempt timeout: 20 seconds.
 - Fallback thinking level: `MINIMAL`; fallback attempt timeout: 28 seconds.
