@@ -77,3 +77,15 @@ node --test tests/m3_evaluation/p4_guardrails.test.mjs
 The suite covers the four observed failure patterns: M3-02 (invented Python/PyTorch/SQL pipeline for a design candidate), M3-05 (bare cloud keywords and no project/work history), M3-08 (invented CDN/Go monitoring/uptime claims), and M3-10 (invented debugging/optimization/SQL/testing/metric claims). The test strings are copied from the actual uploaded run outputs. It also tests conservative edits, preservation of negation, and unsupported numeric claims.
 
 The guard is intentionally conservative: it currently permits punctuation, capitalization and whitespace edits only. Substantive paraphrasing is blocked because a lexical checker cannot reliably prove semantic equivalence. It prefers retaining a source bullet over making a fluent but unverifiable rewrite.
+
+### Preview smoke test
+
+The GitHub Actions workflow also attempts a live, non-blocking smoke test against the branch's Vercel Preview deployment:
+
+```bash
+PROMPTECK_PREVIEW_URL="https://your-branch-preview.example" node tests/m3_evaluation/p4_preview_smoke.mjs
+```
+
+The script submits M3-02, M3-05, M3-08 and M3-10 through `POST /api/analyze`, then verifies that returned P4 bullets preserve exact source word tokens and contain no unsupported placeholders. M3-05 must report `meta.p4SkippedNoEvidence=true`.
+
+When Vercel Preview Protection is enabled, set a repository Actions secret named `VERCEL_AUTOMATION_BYPASS_SECRET` to the corresponding Vercel protection-bypass secret. Do not put this value in source files or commit it. The workflow marks the live preview step as non-blocking because a Vercel access gate or transient Gemini API availability issue is separate from deterministic P4 unit/CI validation.
