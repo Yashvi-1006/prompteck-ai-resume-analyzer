@@ -28,6 +28,8 @@ jobs:
           cache-dependency-path: ai-resume-system/package-lock.json
       - name: Run P4 factuality regression tests
         run: node --test tests/m3_evaluation/p4_guardrails.test.mjs
+      - name: Syntax-check updated M3 evaluation runner
+        run: python -m py_compile tests/m3_evaluation/run_updated_paired_evaluation.py
       - name: Install application dependencies
         working-directory: ai-resume-system
         run: npm ci
