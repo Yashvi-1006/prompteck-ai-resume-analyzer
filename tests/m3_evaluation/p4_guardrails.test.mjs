@@ -49,13 +49,18 @@ test("M3-05 exact failure: excludes interest-summary and explicit no-experience 
         "Engineered a containerized microservices application using Kubernetes, achieving [X%] uptime by configuring robust system monitoring and health checks.",
         "Kubernetes deployment and System monitoring",
       ),
+      proposal(
+        absence,
+        "Optimized Linux networking configurations for distributed systems, improving data throughput by [X Gbps] by tuning kernel parameters and VPC routing rules.",
+        "Linux networking",
+      ),
     ],
     [interest, absence],
     ["AWS infrastructure management and Terraform", "Kubernetes deployment and System monitoring"],
   );
   assert.equal(result.skippedNoEvidence, true);
   assert.equal(result.improvements.length, 0);
-  assert.equal(result.rejectedCount, 2);
+  assert.equal(result.rejectedCount, 3);
 });
 
 test("M3-08 exact failure: rejects a fabricated project-title source and invented CDN/Go outcomes", () => {
