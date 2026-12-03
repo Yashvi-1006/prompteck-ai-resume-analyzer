@@ -7,6 +7,23 @@ function normalizeSourceBullet(value) {
     .toLowerCase();
 }
 
+/**
+ * Reject lines that P1 may have mistaken for experience/project evidence,
+ * such as career interests, summaries, and explicit statements that no
+ * employment/projects/implementation work exists.
+ */
+export function isEligibleP4SourceBullet(value) {
+  const text = normalizeSourceBullet(value);
+  if (!text) return false;
+
+  const nonEvidenceLead =
+    /^(?:interested in|aspiring(?: to)?|seeking|looking for|passionate about|career objective|professional summary|summary|objective|technical skills|skills)\b/i;
+  const explicitAbsence =
+    /\bno\s+(?:(?:professional|relevant|work)\s+)?(?:projects?|internships?|employment history|work history|work experience|employment experience|implementation examples?|professional experience|research experience)\b/i;
+
+  return !nonEvidenceLead.test(text) && !explicitAbsence.test(text);
+}
+
 function factTokens(value) {
   return (String(value ?? "").match(/[a-z0-9]+(?:[.+#][a-z0-9+#]+)*/gi) ?? [])
     .map((token) => token.toLowerCase());
@@ -51,7 +68,7 @@ function hasNewNumericClaim(sourceBullet, proposedBullet) {
 export function sanitizeBulletImprovements(improvements, sourceBullets, allowedRequirements = []) {
   const proposals = Array.isArray(improvements) ? improvements : [];
   const sources = Array.isArray(sourceBullets)
-    ? sourceBullets.filter((value) => typeof value === "string" && value.trim().length > 0)
+    ? sourceBullets.filter(isEligibleP4SourceBullet)
     : [];
 
   if (sources.length === 0) {
