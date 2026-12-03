@@ -58,7 +58,7 @@ for (const testCase of selected) {
   try {
     result = JSON.parse(bodyText);
   } catch {
-    const title = bodyText.match(/<title[^>]*>(.*?)<\\/title>/i)?.[1]?.replace(/&amp;/g, "&") ?? "no HTML title";
+    const title = bodyText.match(new RegExp("<title[^>]*>(.*?)</title>", "i"))?.[1]?.replace(/&amp;/g, "&") ?? "no HTML title";
     throw new Error(
       testCase.id + " returned a non-JSON response (HTTP " + response.status +
       ", content-type " + contentType + ", title " + title + "). " +
