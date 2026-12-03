@@ -39,3 +39,8 @@ jobs:
         env:
           GEMINI_API_KEY: ci-build-placeholder-not-used
         run: npm run build
+      - name: Live P4 regression against Vercel preview
+        continue-on-error: true
+        env:
+          PROMPTECK_PREVIEW_URL: https://prompteck-ai-resume-analyzer-git-m3-cc1bc4-yashvigshah823-8398.vercel.app
+        run: node tests/m3_evaluation/p4_preview_smoke.mjs
