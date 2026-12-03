@@ -43,4 +43,5 @@ jobs:
         continue-on-error: true
         env:
           PROMPTECK_PREVIEW_URL: https://prompteck-ai-resume-analyzer-git-m3-cc1bc4-yashvigshah823-8398.vercel.app
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: node tests/m3_evaluation/p4_preview_smoke.mjs
