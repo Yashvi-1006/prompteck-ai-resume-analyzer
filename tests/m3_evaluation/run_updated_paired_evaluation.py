@@ -36,7 +36,7 @@ BASELINE_PROMPT = (
     "to the resume. Give a match score out of 100 with reasons."
 )
 
-DEFAULT_FALLBACK_MODEL = "gemini-4-hydrogen"
+DEFAULT_FALLBACK_MODEL = "gemini-3.1-flash-lite"
 TIMEOUT_SECONDS = int(os.getenv("M3_HTTP_TIMEOUT_SECONDS", "240"))
 PAUSE_BETWEEN_CASES_SECONDS = float(os.getenv("M3_PAUSE_SECONDS", "3"))
 MAX_ATTEMPTS = int(os.getenv("M3_MAX_ATTEMPTS", "2"))
