@@ -2,11 +2,8 @@ const GRAMMAR_CONNECTORS = new Set([
   "a", "an", "the", "and", "or", "but", "of", "to", "for", "with", "in",
   "on", "at", "by", "from", "as", "into", "using", "via", "that", "which",
   "who", "whose", "while", "through", "across", "within", "over", "under",
-  "after", "before", "between", "during", "per", "each", "both", "all",
-  "this", "these", "those", "it", "its", "they", "their", "them", "was",
-  "were", "is", "are", "be", "been", "being", "has", "have", "had", "do",
-  "does", "did", "can", "could", "may", "might", "will", "would", "should",
-  "than", "then", "also", "such", "one", "two", "three", "four",
+  "after", "before", "between", "during", "this", "these", "those", "it",
+  "its", "they", "their", "them",
 ]);
 
 function normalizeSourceBullet(value) {
