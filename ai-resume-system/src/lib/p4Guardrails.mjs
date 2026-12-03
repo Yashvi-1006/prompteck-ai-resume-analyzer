@@ -1,11 +1,3 @@
-const GRAMMAR_CONNECTORS = new Set([
-  "a", "an", "the", "and", "or", "but", "of", "to", "for", "with", "in",
-  "on", "at", "by", "from", "as", "into", "using", "via", "that", "which",
-  "who", "whose", "while", "through", "across", "within", "over", "under",
-  "after", "before", "between", "during", "this", "these", "those", "it",
-  "its", "they", "their", "them",
-]);
-
 function normalizeSourceBullet(value) {
   return String(value ?? "")
     .normalize("NFKC")
@@ -17,24 +9,16 @@ function normalizeSourceBullet(value) {
 
 function factTokens(value) {
   return (String(value ?? "").match(/[a-z0-9]+(?:[.+#][a-z0-9+#]+)*/gi) ?? [])
-    .map((token) => token.toLowerCase())
-    .filter((token) => !GRAMMAR_CONNECTORS.has(token));
+    .map((token) => token.toLowerCase());
 }
 
 function preservesSourceFactsInOrder(sourceBullet, proposedBullet) {
   const sourceFacts = factTokens(sourceBullet);
   const proposedFacts = factTokens(proposedBullet);
-  let sourceIndex = 0;
-
-  for (const token of proposedFacts) {
-    while (sourceIndex < sourceFacts.length && sourceFacts[sourceIndex] !== token) {
-      sourceIndex += 1;
-    }
-    if (sourceIndex >= sourceFacts.length) return false;
-    sourceIndex += 1;
-  }
-
-  return true;
+  return (
+    sourceFacts.length === proposedFacts.length &&
+    sourceFacts.every((token, index) => token === proposedFacts[index])
+  );
 }
 
 function hasPlaceholder(value) {
