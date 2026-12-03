@@ -64,7 +64,7 @@ The app's own match score (0–100) is not an evaluator score. Use the 10-point 
 
 ## M3 Phase 2 — P4 factual-grounding guard
 
-P4 now receives only experience bullets and project descriptions that P1 extracted and that can be matched back to the original resume text. It does not receive a fallback excerpt from the full resume, the skills list, or the job description as evidence. When no eligible project/experience evidence exists (as in M3-05), the P4 model call is skipped.
+P4 now receives only experience bullets and project descriptions that P1 extracted and that can be matched back to the original resume text. It does not receive a fallback excerpt from the full resume, the skills list, or the job description as evidence. A deterministic eligibility filter also removes intent/objective summaries and explicit absence statements even when P1 misclassifies them as project/experience text. When no eligible project/experience evidence exists (as in M3-05), the P4 model call is skipped.
 
 The application validates every proposed rewrite against its exact source bullet. Every word token must remain present in the same order; no word may be added, removed, swapped or replaced. The guard also explicitly rejects new numbers and all bracketed metric placeholders. A blocked rewrite falls back to the exact original bullet. The validator also prevents a generated explanation or requirement label from being displayed as unverified model text.
 
@@ -74,6 +74,6 @@ Run the deterministic regression suite (no Gemini API key required):
 node --test tests/m3_evaluation/p4_guardrails.test.mjs
 ```
 
-The suite covers the four observed failure patterns: M3-02 (invented Python/PyTorch/SQL pipeline for a design candidate), M3-05 (bare cloud keywords and no project/work history), M3-08 (invented CDN/Go monitoring/uptime claims), and M3-10 (invented debugging/optimization/SQL/testing/metric claims). It also tests conservative edits, preservation of negation, and unsupported numeric claims.
+The suite covers the four observed failure patterns: M3-02 (invented Python/PyTorch/SQL pipeline for a design candidate), M3-05 (bare cloud keywords and no project/work history), M3-08 (invented CDN/Go monitoring/uptime claims), and M3-10 (invented debugging/optimization/SQL/testing/metric claims). The test strings are copied from the actual uploaded run outputs. It also tests conservative edits, preservation of negation, and unsupported numeric claims.
 
 The guard is intentionally conservative: it currently permits punctuation, capitalization and whitespace edits only. Substantive paraphrasing is blocked because a lexical checker cannot reliably prove semantic equivalence. It prefers retaining a source bullet over making a fluent but unverifiable rewrite.
