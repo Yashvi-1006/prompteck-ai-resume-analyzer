@@ -91,3 +91,30 @@ The script submits M3-02, M3-05, M3-08 and M3-10 through `POST /api/analyze`, th
 When Vercel Preview Protection is enabled, set a repository Actions secret named `VERCEL_AUTOMATION_BYPASS_SECRET` to the corresponding Vercel protection-bypass secret. Do not put this value in source files or commit it. The workflow marks the live preview step as non-blocking because a Vercel access gate or transient Gemini API availability issue is separate from deterministic P4 unit/CI validation.
 
 **Latest live preview result (3 December 2026):** The updated branch-preview URL reached `POST /api/analyze`, so the prior deleted-deployment/404 and Vercel login-page issues were no longer present. The latest smoke request returned HTTP 500 with a Gemini upstream high-demand response on M3-02. This is a transient model-service failure, not a P4 factuality assertion failure. The four-case live smoke did not complete, so do not report it as passed. The workflow's live step uses `continue-on-error: true`; therefore the overall green job does not prove that the live smoke passed. Retry the workflow when Gemini service demand has subsided and retain the new run output.
+
+
+## Updated paired evaluation using the previous run
+
+Use `run_updated_paired_evaluation.py` when a previous M3 run exists and you need to evaluate the current deployed final application without unnecessarily repeating successful baseline calls.
+
+The script accepts either the original previous-run ZIP or its extracted folder. It:
+- evaluates the current deployed application on all 10 unchanged test inputs;
+- reuses a previous successful M1 baseline response only when its model identifier exactly matches the model reported by the current final response;
+- reruns the baseline on the current final model when no reusable matching response exists, including previous failures such as M3-03 and M3-07;
+- preserves previous baseline outputs without marking a valid pair when the current final request fails;
+- saves new raw JSON records, a run summary and a blank human-scoring manifest; it does not generate evaluator scores.
+
+### Windows CMD example
+
+Place `20261202T234547Z.zip` somewhere accessible, then run:
+
+```cmd
+git switch m3/phase1-evaluation
+git pull origin m3/phase1-evaluation
+set "PROMPTECK_API_URL=https://your-current-vercel-preview.example"
+python tests\m3_evaluation\run_updated_paired_evaluation.py --previous-run "C:\path\to\20261202T234547Z.zip"
+```
+
+When prompted, enter the Gemini API key. The prompt hides the input; do not paste the key into source files or commit it. The output is created under `tests/m3_evaluation/runs/<run-id>_current_final/`.
+
+Only rows marked `valid_pair=YES` are model-matched pairs. Review the raw outputs and complete the scoring columns manually using `scoring_rubric.md`. Do not compare the app's own match score with the 10-point evaluator score.
