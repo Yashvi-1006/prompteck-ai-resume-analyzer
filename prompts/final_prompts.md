@@ -190,7 +190,7 @@
   - `targetRequirements`: Selected job-description requirements for relevance only; they are never evidence of candidate experience.
 - **Few-Shot Examples Count:** 0
 - **Output Format:** `application/json`
-- **Deterministic Guard:** The model's `originalBullet` must match an eligible source bullet. Every output word token must exactly match the source bullet in the same order; no word may be added or removed. Bracketed placeholders and unsupported numeric values are rejected. Unsafe rewrites fall back to the exact original bullet. When no eligible source bullets exist, the P4 model call is skipped. Guard diagnostics are available in `meta.p4RejectedCount` and `meta.p4SkippedNoEvidence`.
+- **Deterministic Guard:** The model's `originalBullet` must match an eligible source bullet. P1 experience/project text must also be found in the original resume. The eligibility filter rejects interest/objective summaries and explicit statements that the resume has no projects, internships or work history, even if P1 misclassifies them. Every output word token must exactly match the source bullet in the same order; no word may be added or removed. Bracketed placeholders and unsupported numeric values are rejected. Unsafe rewrites fall back to the exact original bullet. When no eligible source bullets exist, the P4 model call is skipped. Guard diagnostics are available in `meta.p4RejectedCount` and `meta.p4SkippedNoEvidence`.
 - **Sample Run:**
   - *Original:* "Built reusable React components for an internal support portal."
   - *Permitted output:* "Built reusable React components for an internal support portal"
