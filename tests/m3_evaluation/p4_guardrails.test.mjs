@@ -86,3 +86,13 @@ test("rejects unsupported numeric claims even if wording is otherwise copied", (
   assert.equal(result.rejectedCount, 1);
   assert.equal(result.improvements[0].improvedBullet, source);
 });
+
+test("discards a generated bullet whose original text is not in project/experience evidence", () => {
+  const source = "Designed brand assets and social media layouts using Adobe tools.";
+  const result = sanitizeBulletImprovements(
+    [proposal("Worked as a Machine Learning Engineer at Northstar AI.", "Worked as a Machine Learning Engineer at Northstar AI.")],
+    [source],
+  );
+  assert.equal(result.rejectedCount, 1);
+  assert.equal(result.improvements.length, 0);
+});
