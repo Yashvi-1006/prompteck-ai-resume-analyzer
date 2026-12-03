@@ -82,5 +82,7 @@ export interface ComprehensiveAnalysisResult {
     cached?: boolean;
     durationMs?: number;
     stageTimingsMs?: Record<string, number>;
+    p4RejectedCount?: number;
+    p4SkippedNoEvidence?: boolean;
   };
 }
