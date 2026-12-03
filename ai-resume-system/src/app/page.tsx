@@ -352,12 +352,9 @@ export default function Home() {
           <div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, letterSpacing: '-0.03em', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               Prompt<span style={{ color: '#818cf8' }}>eck</span>
-              <span style={{ fontSize: '0.75rem', background: 'rgba(99, 102, 241, 0.15)', border: '1px solid rgba(99, 102, 241, 0.3)', color: '#818cf8', padding: '0.2rem 0.6rem', borderRadius: '99px', fontWeight: 700 }}>
-                SCSE4041 Milestone 2
-              </span>
             </div>
             <div style={{ fontSize: '0.8rem', color: '#9ca3af', marginTop: '0.15rem' }}>
-              AI-Powered Resume Feedback and Job Match Analyzer (Problem Pool C9)
+              AI-Powered Resume Feedback and Job Match Analyzer
             </div>
           </div>
 
