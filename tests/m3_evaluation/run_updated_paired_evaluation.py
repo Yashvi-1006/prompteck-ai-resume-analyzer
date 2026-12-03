@@ -140,18 +140,24 @@ def multipart_body(fields: dict[str, str]) -> tuple[bytes, str]:
     return b"".join(chunks), boundary
 
 
+class NonRetryableResponseError(RuntimeError):
+    pass
+
+
 def request_with_retry(make_request, label: str) -> tuple[int, str, dict[str, Any]]:
     last_error: Exception | None = None
-    for attempt in range(1, MAX_ATTEMPTS + 1):
+    for attempt in range(1, max(1, MAX_ATTEMPTS) + 1):
         try:
             status, raw_text, payload = make_request()
             if 200 <= status < 300 and isinstance(payload, dict):
                 return status, raw_text, payload
 
             message = label + " returned HTTP " + str(status) + ": " + raw_text[:1800]
-            last_error = RuntimeError(message)
             if status not in RETRYABLE_STATUSES:
-                raise last_error
+                raise NonRetryableResponseError(message)
+            last_error = RuntimeError(message)
+        except NonRetryableResponseError:
+            raise
         except Exception as exc:
             last_error = exc
 
@@ -171,7 +177,7 @@ def run_final(api_base_url: str, resume: str, jd: str) -> dict[str, Any]:
     body, boundary = multipart_body({"resumeText": resume, "jd": jd})
     url = api_base_url.rstrip("/") + "/api/analyze?nocache=1"
 
-    _, _, payload = request_with_retry(
+    status, _, payload = request_with_retry(
         lambda: http_json(
             url,
             body,
@@ -185,7 +191,7 @@ def run_final(api_base_url: str, resume: str, jd: str) -> dict[str, Any]:
     )
     model = ((payload.get("meta") or {}).get("model")) or None
     return {
-        "http_status": 200,
+        "http_status": status,
         "model": model,
         "raw_response": payload,
     }
