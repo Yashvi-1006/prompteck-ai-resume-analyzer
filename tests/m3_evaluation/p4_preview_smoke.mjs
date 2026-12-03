@@ -40,12 +40,15 @@ for (const testCase of selected) {
   form.set("resumeText", testCase.resumeText);
   form.set("jd", testCase.jobDescription);
 
+  const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET ?? "";
   const response = await fetch(baseUrl + "/api/analyze?nocache=1", {
     method: "POST",
+    headers: bypassSecret ? { "x-vercel-protection-bypass": bypassSecret } : {},
     body: form,
     signal: AbortSignal.timeout(180_000),
   });
 
+  const contentType = response.headers.get("content-type") ?? "unknown";
   const bodyText = await response.text();
   if (!response.ok) {
     throw new Error(testCase.id + " live API returned HTTP " + response.status + ": " + bodyText.slice(0, 800));
@@ -55,7 +58,13 @@ for (const testCase of selected) {
   try {
     result = JSON.parse(bodyText);
   } catch {
-    throw new Error(testCase.id + " returned a non-JSON response: " + bodyText.slice(0, 800));
+    const title = bodyText.match(/<title[^>]*>(.*?)<\\/title>/i)?.[1]?.replace(/&amp;/g, "&") ?? "no HTML title";
+    throw new Error(
+      testCase.id + " returned a non-JSON response (HTTP " + response.status +
+      ", content-type " + contentType + ", title " + title + "). " +
+      "When Vercel Preview Protection is enabled, configure the VERCEL_AUTOMATION_BYPASS_SECRET Actions secret. " +
+      bodyText.slice(0, 300)
+    );
   }
 
   const improvements = Array.isArray(result.bulletPointImprovements)
