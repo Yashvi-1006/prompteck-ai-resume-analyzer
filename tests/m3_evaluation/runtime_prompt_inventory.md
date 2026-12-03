@@ -1,6 +1,6 @@
 # Runtime Prompt Inventory — Prompteck M3
 
-**Source of truth:** `ai-resume-system/src/lib/nlpEngine.ts` on the repository `main` branch at the time this inventory was prepared. This inventory describes the runtime prompt instructions and schemas, not the older documentary drafts in `prompts/final_prompts.md`.
+**Source of truth:** `ai-resume-system/src/lib/nlpEngine.ts` on branch `m3/phase1-evaluation` after the Milestone 3 Phase 2 P4 factuality changes. This inventory describes the runtime prompt instructions and schemas, not the older documentary drafts in `prompts/final_prompts.md`.
 
 ## Execution order and parallelism
 
