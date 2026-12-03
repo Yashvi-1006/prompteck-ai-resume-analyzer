@@ -8,7 +8,7 @@ import {
   UnverifiableSkill,
   BulletPointImprovement,
 } from './analysisTypes';
-import { sanitizeBulletImprovements } from './p4Guardrails.mjs';
+import { isEligibleP4SourceBullet, sanitizeBulletImprovements } from './p4Guardrails.mjs';
 
 const MODEL_NAME = 'gemini-4-hydrogen';
 const FALLBACK_MODEL_NAME = 'gemini-3.1-flash-lite';
@@ -1162,7 +1162,7 @@ CRITICAL CONSTRAINTS:
     ].filter(
       (bullet): bullet is string =>
         typeof bullet === 'string' &&
-        bullet.trim().length > 0 &&
+        isEligibleP4SourceBullet(bullet) &&
         rawResumeEvidence.includes(normalizeResumeEvidenceExcerpt(bullet))
     );
     const uniqueCandidateBullets = [...new Set(candidateBullets.map((bullet) => bullet.trim()))];
