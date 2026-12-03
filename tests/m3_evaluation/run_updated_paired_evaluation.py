@@ -299,7 +299,7 @@ def main() -> int:
                 "Vercel protection bypass secret (input hidden; press Enter if not needed): "
             ).strip()
         except (EOFError, KeyboardInterrupt):
-            print("\\nERROR: Vercel bypass prompt was interrupted.", file=sys.stderr)
+            print("\nERROR: Vercel bypass prompt was interrupted.", file=sys.stderr)
             return 2
 
     try:
