@@ -1,0 +1,49 @@
+name: M3 P4 Factuality Validation
+
+on:
+  push:
+    branches:
+      - m3/phase1-evaluation
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  p4-guard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ai-resume-system/package-lock.json
+      - name: Run P4 factuality regression tests
+        run: node --test tests/m3_evaluation/p4_guardrails.test.mjs
+      - name: Syntax-check updated M3 evaluation runner
+        run: python -m py_compile tests/m3_evaluation/run_updated_paired_evaluation.py
+      - name: Install application dependencies
+        working-directory: ai-resume-system
+        run: npm ci
+      - name: Type-check application
+        working-directory: ai-resume-system
+        run: npx tsc --noEmit
+      - name: Build production application
+        working-directory: ai-resume-system
+        env:
+          GEMINI_API_KEY: ci-build-placeholder-not-used
+        run: npm run build
+      - name: Live P4 regression against Vercel preview
+        continue-on-error: true
+        env:
+          PROMPTECK_PREVIEW_URL: https://prompteck-ai-resume-analyzer-unon-fugs6qyap-yashvigshah823-8398.vercel.app
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: node tests/m3_evaluation/p4_preview_smoke.mjs
