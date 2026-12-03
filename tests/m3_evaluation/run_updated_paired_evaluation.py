@@ -173,20 +173,24 @@ def request_with_retry(make_request, label: str) -> tuple[int, str, dict[str, An
     raise RuntimeError(str(last_error or (label + " failed without a response.")))
 
 
-def run_final(api_base_url: str, resume: str, jd: str) -> dict[str, Any]:
+def run_final(
+    api_base_url: str,
+    resume: str,
+    jd: str,
+    vercel_bypass_secret: str = "",
+) -> dict[str, Any]:
     body, boundary = multipart_body({"resumeText": resume, "jd": jd})
     url = api_base_url.rstrip("/") + "/api/analyze?nocache=1"
 
+    request_headers = {
+        "Content-Type": "multipart/form-data; boundary=" + boundary,
+        "Accept": "application/json",
+    }
+    if vercel_bypass_secret:
+        request_headers["x-vercel-protection-bypass"] = vercel_bypass_secret
+
     status, _, payload = request_with_retry(
-        lambda: http_json(
-            url,
-            body,
-            {
-                "Content-Type": "multipart/form-data; boundary=" + boundary,
-                "Accept": "application/json",
-            },
-            TIMEOUT_SECONDS,
-        ),
+        lambda: http_json(url, body, request_headers, TIMEOUT_SECONDS),
         "Final endpoint"
     )
     model = ((payload.get("meta") or {}).get("model")) or None
@@ -288,6 +292,16 @@ def main() -> int:
         print("ERROR: Gemini API key is required for baseline calls.", file=sys.stderr)
         return 2
 
+    vercel_bypass_secret = os.getenv("VERCEL_AUTOMATION_BYPASS_SECRET", "").strip()
+    if not vercel_bypass_secret:
+        try:
+            vercel_bypass_secret = getpass.getpass(
+                "Vercel protection bypass secret (input hidden; press Enter if not needed): "
+            ).strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\\nERROR: Vercel bypass prompt was interrupted.", file=sys.stderr)
+            return 2
+
     try:
         previous_records, previous_run_id = load_previous_run(previous_path)
         input_data = read_json_file(INPUTS_FILE)
@@ -335,7 +349,12 @@ def main() -> int:
 
         final: dict[str, Any] | None = None
         try:
-            final = run_final(api_base_url, test["resumeText"], test["jobDescription"])
+            final = run_final(
+                api_base_url,
+                test["resumeText"],
+                test["jobDescription"],
+                vercel_bypass_secret,
+            )
             record["final"] = final
             print("  Current final: SUCCESS (" + str(final.get("model") or "model not reported") + ")")
         except Exception as exc:
